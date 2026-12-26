@@ -4481,9 +4481,14 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeTrailer(); closeSongModal(); closeCharacterModal(); return; }
+      if (e.key === 'Escape') {
+        closeTrailer();
+        closeSongModal();
+        closeCharacterModal();
+        return;
+      }
       if (e.key === 'Tab') {
-        const activeModal = document.querySelector('.video-modal.open, .song-modal.open');
+        const activeModal = document.querySelector('.video-modal.open, .song-modal.open, #charModal.open');
         if (!activeModal) return;
         const focusables = Array.from(activeModal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
           .filter((el) => el.offsetParent !== null);
